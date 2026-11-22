@@ -1,0 +1,7 @@
+# Base de datos local (se crea automáticamente con datos de ejemplo)
+data/*.sqlite
+# Fotos cargadas por los usuarios
+public/uploads/*
+!public/uploads/.gitkeep
+.DS_Store
+Thumbs.db
