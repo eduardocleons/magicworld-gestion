@@ -1,0 +1,29 @@
+name: Pruebas automáticas
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: [ '8.1', '8.3' ]
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, fileinfo
+
+      - name: Revisar la sintaxis de los archivos PHP
+        run: find . -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Ejecutar los 24 casos de prueba
+        run: php tests/pruebas.php
